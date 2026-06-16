@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Đăng Nhập / Đăng Ký - KILOMEW CAMERA</title>
+    <link href="log.css" type="text/css" rel="stylesheet">
+    <script src="ôke.js" type="text/javascript" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+       
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-camera-retro"></i>
+            <div class="logo-text">
+                <h1>KILOME</h1>
+                <h2>CAMERA</h2>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="../index/trangchu.html">Trang chủ</a>
+            <a href="../giới thiệu/gioithieu.html">Giới thiệu</a>
+            <a href="../sản phẩm/sanpham.html">Sản phẩm</a>
+            <a href="index.html#promotions">Khuyến mãi</a>
+            <a href="dn.html" >Tài khoản</a>
+            <a href="index.html#contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-right-icons">
+            <div class="search-box-wrapper">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm máy ảnh, phụ kiện...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="cart-icon-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div class="cart-count">0</div>
+            </div>
+            
+            <button class="login-action-btn" onclick="window.location.href='taikhoan.html'">Đăng Nhập</button>
+        </div>
+    </header>
+
+    <main class="account-page-wrapper">
+        
+        <div class="brand-title" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-camera-retro"></i>
+            <h1>KILOME CAMERA</h1>
+        </div>
+
+        <div class="form-container">
+            <div class="form-toggle-buttons">
+                <button id="toggleLogin" class="toggle-btn active" onclick="switchForm('login')">Đăng Nhập</button>
+                <button id="toggleRegister" class="toggle-btn" onclick="switchForm('register')">Đăng Ký</button>
+            </div>
+
+            <form id="loginForm" class="account-form" onsubmit="handleLogin(event)">
+                <h3>Chào mừng trở lại!</h3>
+                <div class="input-field">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email đăng nhập" required>
+                </div>
+                <div class="input-field">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Mật khẩu" required>
+                </div>
+                <button type="submit" class="submit-form-btn">ĐĂNG NHẬP</button>
+            </form>
+
+            <form id="registerForm" class="account-form hidden" onsubmit="handleRegister(event)">
+                <h3>Tạo tài khoản mới</h3>
+                <div class="input-field">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="regName" placeholder="Họ và tên" required>
+                </div>
+                <div class="input-field">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Địa chỉ Email" required>
+                </div>
+                <div class="input-field">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Mật khẩu mới" required>
+                </div>
+                <button type="submit" class="submit-form-btn">ĐĂNG KÝ NGAY</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

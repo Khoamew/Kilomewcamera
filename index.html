@@ -1,0 +1,418 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Kilomew CAMERA - Máy Ảnh & Phụ Kiện Chính Hãng</title>
+    <link href="styles/css.css" type="text/css" rel="stylesheet">
+    <script src="scripts/jva.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO ĐƠN HÀNG MÁY ẢNH TỪ 15.000.000Đ! 🔥 BẢO HÀNH CHÍNH HÃNG ĐẾN 24 THÁNG! 🔥 TRẢ GÓP 0% LÃI SUẤT!
+        </marquee>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-camera-retro" style="font-size: 32px; color: #00adb5; margin-right: 10px;"></i>
+            <h2>Kilome Camera</h2>
+        </div>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="../giới thiệu/gioithieu.html">Giới thiệu</a>
+            <a href="../sản phẩm/sanpham.html">Sản phẩm</a>
+            <a href="#promotions">Khuyến mãi</a>
+            <a href="../đăng nhập/dn.html">Tài khoản</a>
+            <a href="#contact">Liên hệ</a>
+        </nav>
+
+        <div class="icons">
+			
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm máy ảnh, phụ kiện..." onkeypress="handleSearchKeyPress(event)">
+                <i class="fa-solid fa-magnifying-glass" onclick="searchProduct()"></i>
+            </div>
+
+            <div class="cart" onclick="toggleCartModal(true)">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            <button class="login-btn" onclick="gotoAccount()">Đăng Nhập</button>
+        </div>
+    </header>
+
+    <section id="home" class="banner-slider">
+        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1920');">
+            <div class="banner-content">
+                <h1>GHI LẠI TRỌN VẸN KHOẢNH KHẮC</h1>
+                <p>Khám phá các dòng máy ảnh Mirrorless và DSLR đỉnh cao thế hệ mới</p>
+                <button onclick="goShop()">MUA NGAY</button>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('https://images.unsplash.com/photo-1617005082133-548c4dd27f35?q=80&w=1920');">
+            <div class="banner-content">
+                <h1>HỆ THỐNG ỐNG KÍNH SIÊU SẮC NÉT</h1>
+                <p>Trải nghiệm các dòng Lens khẩu độ lớn chuyên chân dung và phong cảnh</p>
+                <button onclick="goShop()">KHÁM PHÁ</button>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1920');">
+            <div class="banner-content">
+                <h1>PHỤ KIỆN STUDIO CHUYÊN NGHIỆP</h1>
+                <p>Giảm giá lên đến 20% cho Gimbal, Chân máy và Đèn Flash tuần này</p>
+                <button onclick="goShop()">XEM NGAY</button>
+            </div>
+        </div>
+
+        <button class="slider-arrow prev-arrow" onclick="changeSlide(-1)">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="slider-arrow next-arrow" onclick="changeSlide(1)">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <div class="features">
+        <div class="feature-box">
+            <i class="fa-solid fa-award"></i>
+            <h3>Chính Hãng 100%</h3>
+            <p>Đền gấp đôi nếu phát hiện hàng xách tay không rõ nguồn gốc</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <h3>Bảo Hành 24 Tháng</h3>
+            <p>Hỗ trợ lau Lens và vệ sinh cảm biến máy ảnh miễn phí</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Trả Góp 0% Lãi Suất</h3>
+            <p>Thủ tục nhanh chóng qua thẻ tín dụng trong 5 phút</p>
+        </div>
+    </div>
+
+    <section id="about" class="about-section">
+        <h2 class="title">✨ Giới thiệu về Kilome Camera Shop</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Chào mừng bạn đến với <strong>Kilome Camera Shop</strong> - điểm đến uy tín hàng đầu dành cho cộng đồng đam mê nhiếp ảnh và làm phim tại Việt Nam. Chúng tôi tự hào mang đến những giải pháp ghi hình toàn diện từ thiết bị bán chuyên đến chuyên nghiệp.</p>
+                <p>Tại đây, chúng tôi đại lý ủy quyền của các thương hiệu máy ảnh danh tiếng như Sony, Canon, Fujifilm, Nikon... cùng hệ sinh thái phụ kiện cao cấp gồm DJI, Peak Design, Zhiyun, và Sigma. Đáp ứng hoàn hảo mọi nhu cầu chụp ảnh, quay Vlog hay sản xuất phim thương mại.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?q=80&w=600" alt="Camera Shop Illustration">
+            </div>
+        </div>
+    </section>
+
+    <div id="products-section" class="products-wrapper">
+        <h2 class="main-products-title">📦 DANH MỤC THIẾT BỊ HÌNH ẢNH</h2>
+        
+        <section id="cameras" class="sub-product-sec">
+            <h3 class="sub-title">📷 Máy Ảnh Chuyên Nghiệp (Mirrorless / DSLR)</h3>
+            <div class="products">
+                <div class="card">
+                    <img src="ima/Sony_A7_IV.jpg" alt="Sony Alpha A7 IV">
+                    <div class="content">
+                        <h3>Máy ảnh Sony Alpha A7 IV (Body Only)</h3>
+                        <div class="price">52.990.000đ</div>
+                        <button class="buy" onclick="addCart('Máy ảnh Sony Alpha A7 IV (Body Only)', 52990000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="ima/camera-canon-r6-mark-ii-7.jpg" alt="Canon EOS R6">
+                    <div class="content">
+                        <h3>Máy ảnh Canon EOS R6 Mark II</h3>
+                        <div class="price">59.500.000đ</div>
+                        <button class="buy" onclick="addCart('Máy ảnh Canon EOS R6 Mark II', 59500000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="ima/Fujifilm X-T5.jpg" alt="Fujifilm X-T5">
+                    <div class="content">
+                        <h3>Máy ảnh Fujifilm X-T5 đi kèm Lens Kit 18-55mm</h3>
+                        <div class="price">46.200.000đ</div>
+                        <button class="buy" onclick="addCart('Máy ảnh Fujifilm X-T5 đi kèm Lens Kit 18-55mm', 46200000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lenses" class="sub-product-sec">
+            <h3 class="sub-title">🔍 Ống Kính Cao Cấp (Lenses)</h3>
+            <div class="products">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1617005082133-548c4dd27f35?q=80&w=400" alt="Sony 24-70mm GM">
+                    <div class="content">
+                        <h3>Ống kính Sony FE 24-70mm f/2.8 GM II</h3>
+                        <div class="price">49.990.000đ</div>
+                        <button class="buy" onclick="addCart('Ống kính Sony FE 24-70mm f/2.8 GM II', 49990000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?q=80&w=400" alt="Sigma 50mm f1.4">
+                    <div class="content">
+                        <h3>Ống kính Sigma 50mm f/1.4 DG DN Art cho Sony E / Leica L</h3>
+                        <div class="price">19.800.000đ</div>
+                        <button class="buy" onclick="addCart('Ống kính Sigma 50mm f/1.4 DG DN Art cho Sony E / Leica L', 19800000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="ima/Ống kính Canon RF 50mm f1.8 STM.jpg" alt="Canon RF 50mm">
+                    <div class="content">
+                        <h3>Ống kính Canon RF 50mm f/1.8 STM siêu nhỏ gọn</h3>
+                        <div class="price">4.250.000đ</div>
+                        <button class="buy" onclick="addCart('Ống kính Canon RF 50mm f/1.8 STM siêu nhỏ gọn', 4250000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="accessories" class="sub-product-sec">
+            <h3 class="sub-title">⚡ Phụ Kiện Nhiếp Ảnh & Studio</h3>
+            <div class="products">
+                <div class="card">
+                    <img src="ima/Gimbal DJI RS 3 Pro.jpg" alt="Gimbal DJI RS3">
+                    <div class="content">
+                        <h3>Thiết bị chống rung Gimbal DJI RS 3 Pro</h3>
+                        <div class="price">14.500.000đ</div>
+                        <button class="buy" onclick="addCart('Thiết bị chống rung Gimbal DJI RS 3 Pro', 14500000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="ima/Balo Máy Ảnh Peak Design Everyday Backpack 20L.jpg" alt="Balo Peak Design">
+                    <div class="content">
+                        <h3>Balo Máy Ảnh Peak Design Everyday Backpack 20L</h3>
+                        <div class="price">6.850.000đ</div>
+                        <button class="buy" onclick="addCart('Balo Máy Ảnh Peak Design Everyday Backpack 20L', 6850000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="ima/Thẻ nhớ SDXC SanDisk Extreme Pro 128GB 200MB.jpg" alt="The nho Sandisk">
+                    <div class="content">
+                        <h3>Thẻ nhớ SDXC SanDisk Extreme Pro 128GB 200MB/s</h3>
+                        <div class="price">850.000đ</div>
+                        <button class="buy" onclick="addCart('Thẻ nhớ SDXC SanDisk Extreme Pro 128GB 200MB/s', 850000)">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="promotions" class="promotions-section">
+        <h2 class="title">🔥 CHƯƠNG TRÌNH KHUYẾN MÃI HOT</h2>
+        <div class="promo-container">
+            <div class="promo-banner-box">
+                <div class="badge">HOT</div>
+                <h3>Thu cũ đổi mới - Lên đời máy ảnh</h3>
+                <p class="discount">TRỢ GIÁ ĐẾN 3.000.000Đ</p>
+                <p>Áp dụng khi quý khách có nhu cầu đổi từ các dòng máy ảnh cũ sang Mirrorless Full-frame đời mới.</p>
+            </div>
+            <div class="promo-banner-box special">
+                <div class="badge">GIFT</div>
+                <h3>Combo Quà Tặng Studio</h3>
+                <p class="discount">FREE ACCESSORY</p>
+                <p>Tặng ngay 1 hộp chống ẩm và 1 bộ vệ sinh cảm biến máy ảnh chuyên nghiệp cho hóa đơn từ 20.000.000đ.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-popup">
+            <span class="close-cart" onclick="toggleCartModal(false)">&times;</span>
+            <h2>Giỏ hàng của bạn</h2>
+            <div class="cart-items-list" id="cartItemsList">
+                <p style="text-align: center; color: #999; margin-top: 20px;">Giỏ hàng trống</p>
+            </div>
+            <div class="cart-total">
+                Tổng cộng: <span id="cartTotalPrice">0đ</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Thanh toán ngay</button>
+        </div>
+    </div>
+
+    <section id="account-section">
+        <div class="account-container">
+            <div class="form-box">
+                <h2>Đăng Nhập</h2>
+                <div class="form-group">
+                    <label for="login-user">Tên đăng nhập:</label>
+                    <input type="text" id="login-user" placeholder="Nhập email hoặc tên username">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Mật khẩu:</label>
+                    <input type="password" id="login-pass" placeholder="Nhập mật khẩu">
+                </div>
+                <button class="submit-btn" onclick="login()">Đăng nhập</button>
+            </div>
+
+            <div class="form-box">
+                <h2>Đăng Ký Thành Viên</h2>
+                <form id="registerForm" onsubmit="register(event)">
+                    <div class="form-group">
+                        <label for="reg-user">Tên tài khoản:</label>
+                        <input type="text" id="reg-user" required placeholder="Tên đăng ký...">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Mật khẩu:</label>
+                        <input type="password" id="reg-pass" required placeholder="Mật khẩu bảo mật...">
+                    </div>
+                    <div class="form-group">
+                        <label>Bạn là nhiếp ảnh viên:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="amateur" name="level" value="Bán chuyên" checked>
+                            <label for="amateur">Bán chuyên / Vlog</label>
+                            <input type="radio" id="pro" name="level" value="Chuyên nghiệp">
+                            <label for="pro">Chuyên nghiệp / Studio</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-city">Khu vực nhận hàng:</label>
+                        <select id="reg-city">
+                            <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                            <option value="Hà Nội">Hà Nội</option>
+                            <option value="Đà Nẵng">Đà Nẵng</option>
+                            <option value="Cần Thơ">Cần Thơ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-note">Lưu ý vận chuyển đặc biệt (Hàng dễ vỡ):</label>
+                        <textarea id="reg-note" rows="3" placeholder="Nhập địa chỉ chi tiết hoặc ghi chú chống sốc cho shipper..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agree" required>
+                            <label for="agree">Tôi đồng ý nhận thông báo về các ưu đãi máy ảnh Hot</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Đăng ký ngay</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="title">📞 LIÊN HỆ & GÓP Ý</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info-box">
+                <h3>HỆ THỐNG CỬA HÀNG KiLOME CAMERA</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 89 Trần Văn Hoàng, Q. Tân Bình, TP. Hồ Chí Minh</p>
+                <p><i class="fa-solid fa-phone"></i> Hotline kỹ thuật: 0792.094.715</p>
+                <p><i class="fa-solid fa-envelope"></i> Email: contact@kilocamera.com</p>
+                <p><i class="fa-solid fa-clock"></i> Giờ làm việc: 8:30 AM - 9:30 PM</p>
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-map-location-dot" style="font-size: 50px; color: #444; margin-bottom: 10px;"></i>
+                    <p style="color:#aaa; font-size: 14px;">Bản đồ Google Maps Showroom</p>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <h3>FORM KHẢO SÁT & YÊU CẦU BÁO GIÁ</h3>
+                <p style="font-size: 14px; color:#aaa; margin-bottom: 15px;">Để lại thông tin thiết bị bạn cần setup, chúng tôi sẽ liên hệ tư vấn trong 15 phút.</p>
+                
+                <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+                    <div class="form-group">
+                        <label for="fb-name">Họ và tên khách hàng:</label>
+                        <input type="text" id="fb-name" required placeholder="Nhập họ tên của bạn...">
+                    </div>
+                    <div class="form-group">
+                        <label for="fb-topic">Nhu cầu tư vấn chính:</label>
+                        <select id="fb-topic">
+                            <option value="Mua máy ảnh mới">Tư vấn mua thân máy / Lens mới</option>
+                            <option value="Setup Studio">Setup ánh sáng Studio / Phòng Livestream</option>
+                            <option value="Bảo dưỡng sửa chữa">Bảo dưỡng, vệ sinh Máy ảnh - Ống kính</option>
+                            <option value="Khác">Yêu cầu khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fb-interest">Thương hiệu bạn quan tâm nhiều nhất (Giữ Ctrl để chọn nhiều):</label>
+                        <select id="fb-interest" size="4" multiple style="height: auto;">
+                            <option value="Sony Alpha">Sony Alpha</option>
+                            <option value="Canon EOS">Canon EOS</option>
+                            <option value="Fujifilm X-Series">Fujifilm X-Series</option>
+                            <option value="DJI Ecosystem">DJI Ecosystem (Gimbal / Drone)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Bạn đánh giá thế nào về chính sách bảo hành tại KILOME Camera?</label>
+                        <div class="radio-vertical-group">
+                            <div>
+                                <input type="radio" id="rate-good" name="rating" value="Tuyệt vời" checked>
+                                <label for="rate-good">Yên tâm, chính sách hậu mãi rất tốt</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="rate-normal" name="rating" value="Bình thường">
+                                <label for="rate-normal">Giống như các đại lý khác</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Dịch vụ GTGT bạn muốn shop cung cấp thêm:</label>
+                        <div class="checkbox-vertical-group">
+                            <div>
+                                <input type="checkbox" id="sv-wrap" value="Thu cũ đổi mới tận nhà">
+                                <label for="sv-wrap">Hỗ trợ thẩm định và thu mua máy ảnh cũ tận nhà</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="sv-fast" value="Giao hỏa tốc 2h có bảo hiểm">
+                                <label for="sv-fast">Giao hàng hỏa tốc nội thành kèm bảo hiểm va đập</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fb-message">Chi tiết danh sách thiết bị cần tư vấn:</label>
+                        <textarea id="fb-message" rows="4" required placeholder="Ví dụ: Cần tư vấn bộ máy Sony A7IV + Lens 24-70mm chụp sự kiện..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn-cyan">Gửi Yêu Cầu Cho Chúng Tôi</button>
+                </form>
+            </div>
+        </div>
+    </section>
+	
+
+    <footer>
+        <p><strong>KILOME CAMERA SHOP - Chuyên Gia Thiết Bị Hình Ảnh Chuyên Nghiệp</strong></p>
+        <p>Họ tên: Nguyễn Thành Khoa | Lớp: CD25TKDH | Showroom: 89 Trần Văn Hoàng, Q. Tân Bình, TP. Hồ Chí Minh | SĐT: 0937.562.353</p>
+        <p>Đối tác phân phối chiến lược: Sony Vietnam | Canon Marketing Vietnam | Fujifilm VN</p>
+    </footer>
+
+    <div class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+         <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-toggle" onclick="toggleChatbot(true)">
+            <i class="fa-solid fa-headset"></i>
+            <span class="chat-badge">1</span>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">📸</div>
+                    <div>
+                        <h4>KILOME Camera Assistant</h4>
+                        <p><span class="online-dot"></span> Trực tuyến</p>
+                    </div>
+                </div>
+                <span class="close-chat" onclick="toggleChatbot(false)">&times;</span>
+            </div>
+            
+            <div class="chat-content" id="chatContent">
+                <div class="message bot-msg">
+                    Xin chào! Mình là trợ lý ảo của Kilome Camera Shop. Bạn cần tư vấn về thân máy ảnh, dòng ống kính hay dịch vụ kỹ thuật nào của shop không ạ?
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="Nhập câu hỏi tại đây..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

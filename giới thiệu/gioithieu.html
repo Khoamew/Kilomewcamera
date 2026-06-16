@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Giới Thiệu - KILOMEW CAMERA</title>
+    <link href="css/gthieu.css" type="text/css" rel="stylesheet">
+    <script src="java/gt.js" type="text/javascript" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO ĐƠN HÀNG MÁY ẢNH TỪ 15.000.000Đ! 🔥 BẢO HÀNH CHÍNH HÃNG ĐẾN 24 THÁNG!
+        </marquee>
+    </div>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='../index/index.html'">
+            <i class="fa-solid fa-camera-retro"></i>
+            <div class="logo-text">
+                <h1>KILOME</h1>
+                <h2>CAMERA</h2>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="../index/trangchu.html">Trang chủ</a>
+            <a href="gioithieu.html" >Giới thiệu</a>
+            <a href="../sản phẩm/sanpham.html">Sản phẩm</a>
+            <a href="../index/trangchu.html#promotions">Khuyến mãi</a>
+            <a href="../đăng nhập/dn.html">Tài khoản</a>
+            <a href="../index/trangchu.html#contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-right-icons">
+            <div class="search-box-wrapper">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm máy ảnh, phụ kiện..." onkeypress="handleSearchKeyPress(event)">
+                <i class="fa-solid fa-magnifying-glass" onclick="searchProduct()"></i>
+            </div>
+
+            <div class="cart-icon-btn" onclick="toggleCartModal(true)">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            
+            <button class="login-action-btn" onclick="gotoAccount()">Đăng Nhập</button>
+        </div>
+    </header>
+
+    <main class="intro-page-wrapper">
+        <div class="intro-banner">
+            <h1>CÂU CHUYỆN VỀ KILOME CAMERA</h1>
+            <p>Hành trình xây dựng không gian trải nghiệm nhiếp ảnh chuyên nghiệp hàng đầu.</p>
+        </div>
+
+        <div class="story-block">
+            <div class="story-text">
+                <h3>Khởi Nguồn Từ Đam Mê</h3>
+                <p>Được thành lập từ năm 2020 bởi những người trẻ có niềm đam mê cháy bỏng với những hạt grain và các thước phim bắt khoảnh khắc, KILOME CAMERA xuất phát điểm là một studio nhỏ hỗ trợ anh em nhiếp ảnh tại TP. Hồ Chí Minh.</p>
+                <p>Nhận thấy thị trường thiết bị phân phối chính ngạch, có chế độ bảo hành chuyên sâu cho cảm biến và thấu kính còn hạn chế, chúng tôi đã chính thức chuyển mình trở thành hệ thống đại lý cung cấp giải pháp hình ảnh toàn diện.</p>
+            </div>
+            <div class="story-img">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600" alt="Khởi nguồn đam mê">
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="story-text">
+                <h3>Sứ Mệnh Và Giá Trị Cốt Lõi</h3>
+                <p>Tại KILOME CAMERA, mỗi chiếc máy ảnh trao đi không chỉ là một thiết bị công nghệ, mà đó là người bạn đồng hành trên con đường nghệ thuật của bạn. Sứ mệnh của chúng tôi là:</p>
+                <p>• <strong>Cam kết minh bạch:</strong> Nói không với hàng dựng, hàng giả, hàng kém chất lượng.</p>
+                <p>• <strong>Tối ưu giải pháp:</strong> Không tư vấn thiết bị đắt nhất, chỉ tư vấn thiết bị phù hợp nhất với nhu cầu và ngân sách của khách hàng.</p>
+            </div>
+            <div class="story-img">
+                <img src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?q=80&w=600" alt="Sứ mệnh cốt lõi">
+            </div>
+        </div>
+
+        <h3 style="text-align: center; color: #fff; margin-top: 40px; font-size: 22px;">NHỮNG CON SỐ BIẾT NÓI</h3>
+        <div class="stat-container">
+            <div class="stat-box">
+                <h2>5.000+</h2>
+                <p>Khách hàng tin tưởng</p>
+            </div>
+            <div class="stat-box">
+                <h2>100%</h2>
+                <p>Sản phẩm chính hãng đại lý</p>
+            </div>
+            <div class="stat-box">
+                <h2>24/7</h2>
+                <p>Hỗ trợ kỹ thuật trọn đời</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>KILOME CAMERA SHOP - Chuyên Gia Thiết Bị Hình Ảnh Chuyên Nghiệp</strong></p>
+        <p>Họ tên: Nguyễn Thành Khoa | Lớp: CD25TKDH | Showroom: 89 Trần Văn Hoàng, Q. Tân Bình, TP. Hồ Chí Minh | SĐT: 0792.094.715</p>
+    </footer>
+</body>
+</html>
